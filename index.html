@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OBSIDIAN — Dark Luxury Barbershop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --void: #050505;
+      --ink: #0D0D0D;
+      --carbon: #161616;
+      --steel: #242424;
+      --silver: #A8A8A8;
+      --white: #F0F0F0;
+      --red: #C0392B;
+      --red-dim: #8B1A12;
+      --font-display: 'Big Shoulders Display', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+      --t: 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--void); color: var(--white); font-family: var(--font-body); font-weight: 300; line-height: 1.7; overflow-x: hidden; cursor: none; }
+    a { text-decoration: none; color: inherit; }
+    /* Custom cursor */
+    .cursor { position: fixed; width: 8px; height: 8px; background: var(--red); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s; }
+    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(192,57,43,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.15s ease; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 2rem 5rem; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(180deg, rgba(5,5,5,0.95) 0%, transparent 100%); }
+    .logo { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; letter-spacing: 0.15em; color: var(--white); }
+    .logo sup { font-size: 0.5rem; color: var(--red); vertical-align: super; letter-spacing: 0.3em; }
+    .nav-links { display: flex; gap: 3rem; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(240,240,240,0.4); transition: color var(--t); }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); padding: 0.6rem 1.5rem; transition: background var(--t), color var(--t); }
+    .nav-cta:hover { background: var(--red); color: var(--white); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 1px; background: var(--white); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .hero-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: var(--font-display); font-size: clamp(15rem, 30vw, 28rem); font-weight: 900; color: rgba(255,255,255,0.015); white-space: nowrap; pointer-events: none; letter-spacing: 0.05em; }
+    .hero-line-left { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(192,57,43,0.3) 50%, transparent); }
+    .hero-line-right { position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(192,57,43,0.2) 50%, transparent); }
+    .hero-content { padding: 0 5rem; position: relative; z-index: 2; max-width: 800px; }
+    .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--red); margin-bottom: 2rem; opacity: 0; animation: appear 0.8s 0.3s both; }
+    h1 { font-family: var(--font-display); font-size: clamp(5rem, 12vw, 11rem); font-weight: 900; line-height: 0.88; color: var(--white); letter-spacing: -0.02em; opacity: 0; animation: appear 0.8s 0.5s both; }
+    h1 .red { color: var(--red); }
+    .hero-sub { font-size: 1rem; color: var(--silver); max-width: 380px; margin: 2rem 0 3rem; opacity: 0; animation: appear 0.8s 0.7s both; }
+    .hero-actions { display: flex; gap: 2rem; align-items: center; opacity: 0; animation: appear 0.8s 0.9s both; }
+    .btn-red { padding: 1rem 2.8rem; background: var(--red); color: var(--white); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; transition: background var(--t), transform var(--t); }
+    .btn-red:hover { background: #A93226; transform: translateY(-2px); }
+    .btn-line { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,240,240,0.4); transition: color var(--t); }
+    .btn-line:hover { color: var(--white); }
+    .hero-scroll { position: absolute; bottom: 3rem; left: 5rem; display: flex; align-items: center; gap: 1rem; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(240,240,240,0.3); animation: appear 0.8s 1.2s both; }
+    .hero-scroll::after { content: ''; width: 40px; height: 1px; background: rgba(240,240,240,0.2); }
+    .hero-year { position: absolute; right: 5rem; bottom: 3rem; font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.3em; color: rgba(240,240,240,0.15); }
+
+    /* MARQUEE */
+    .marquee-wrap { padding: 2rem 0; background: var(--red); overflow: hidden; position: relative; }
+    .marquee-track { display: flex; gap: 0; animation: marquee 18s linear infinite; white-space: nowrap; }
+    .marquee-item { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 0 3rem; color: rgba(240,240,240,0.9); }
+    .marquee-item span { color: rgba(240,240,240,0.4); margin: 0 1rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ABOUT */
+    #about { padding: 10rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center; }
+    .about-visual { position: relative; }
+    .about-img { width: 100%; padding-bottom: 130%; background: var(--carbon); position: relative; overflow: hidden; }
+    .about-img::after { content: '✂'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 8rem; color: var(--red); opacity: 0.06; }
+    .about-corner { position: absolute; top: -15px; left: -15px; width: 60px; height: 60px; border-top: 1px solid var(--red); border-left: 1px solid var(--red); }
+    .about-corner-br { position: absolute; bottom: -15px; right: -15px; width: 60px; height: 60px; border-bottom: 1px solid var(--red); border-right: 1px solid var(--red); }
+    .about-num { position: absolute; bottom: 2rem; right: -3rem; font-family: var(--font-display); font-size: 5rem; font-weight: 900; color: rgba(192,57,43,0.15); line-height: 1; }
+    .sec-tag { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; }
+    .sec-title { font-family: var(--font-display); font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+    .about-p { color: var(--silver); margin-bottom: 2rem; font-size: 0.95rem; }
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .about-list li { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; color: rgba(240,240,240,0.6); }
+    .about-list li::before { content: ''; width: 20px; height: 1px; background: var(--red); flex-shrink: 0; }
+
+    /* SERVICES */
+    #services { padding: 0 5rem 10rem; }
+    .services-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 2rem; }
+    .services-list { display: flex; flex-direction: column; }
+    .service-row {
+      display: grid; grid-template-columns: 60px 1fr auto;
+      align-items: center; gap: 2rem;
+      padding: 1.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background var(--t); position: relative;
+      overflow: hidden;
+    }
+    .service-row::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(192,57,43,0.04); transition: width var(--t); }
+    .service-row:hover::before { width: 100%; }
+    .sr-num { font-family: var(--font-display); font-size: 0.65rem; color: var(--red); letter-spacing: 0.2em; }
+    .sr-info { }
+    .sr-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.02em; }
+    .sr-desc { font-size: 0.8rem; color: var(--silver); margin-top: 0.2rem; }
+    .sr-right { text-align: right; }
+    .sr-price { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; }
+    .sr-dur { font-size: 0.72rem; color: var(--silver); }
+
+    /* BENEFITS */
+    #benefits { padding: 8rem 5rem; background: var(--carbon); }
+    .ben-header { text-align: center; margin-bottom: 5rem; }
+    .ben-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.03); }
+    .ben-card { background: var(--carbon); padding: 3rem 2rem; text-align: center; transition: background var(--t); }
+    .ben-card:hover { background: var(--steel); }
+    .ben-icon { font-size: 2rem; margin-bottom: 1.5rem; }
+    .ben-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.8rem; letter-spacing: 0.05em; }
+    .ben-text { font-size: 0.82rem; color: var(--silver); line-height: 1.7; }
+
+    /* GALLERY */
+    #gallery { padding: 8rem 5rem; }
+    .gal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+    .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .gi { background: var(--carbon); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--red); opacity: 0.2; transition: opacity var(--t); cursor: pointer; }
+    .gi:nth-child(1) { grid-row: span 2; height: 500px; }
+    .gi:not(:first-child) { height: 247px; }
+    .gi:hover { opacity: 0.5; }
+
+    /* TESTIMONIALS */
+    #testimonials { padding: 8rem 5rem; background: var(--carbon); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.03); margin-top: 4rem; }
+    .tc { background: var(--carbon); padding: 3rem 2rem; transition: background var(--t); }
+    .tc:hover { background: var(--steel); }
+    .tc-stars { color: var(--red); letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 1.5rem; }
+    .tc-text { font-size: 0.88rem; color: var(--silver); margin-bottom: 2rem; line-height: 1.8; }
+    .tc-name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; }
+    .tc-role { font-size: 0.72rem; color: rgba(240,240,240,0.3); letter-spacing: 0.1em; }
+
+    /* CTA */
+    #cta { padding: 12rem 5rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(192,57,43,0.08) 0%, transparent 70%); }
+    #cta .sec-title { font-size: clamp(4rem, 10vw, 9rem); line-height: 0.9; margin-bottom: 2rem; }
+    #cta .sec-title .red { color: var(--red); }
+    .cta-sub { color: var(--silver); max-width: 500px; margin: 0 auto 4rem; font-size: 1rem; }
+    .cta-btns { display: flex; gap: 1.5rem; justify-content: center; }
+
+    /* FOOTER */
+    footer { padding: 4rem 5rem; border-top: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+    .footer-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; letter-spacing: 0.15em; }
+    .footer-logo span { color: var(--red); }
+    .footer-links { display: flex; gap: 2.5rem; }
+    .footer-links a { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,240,240,0.3); transition: color var(--t); }
+    .footer-links a:hover { color: var(--red); }
+    .footer-copy { font-size: 0.7rem; color: rgba(240,240,240,0.2); letter-spacing: 0.1em; }
+
+    @keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1100px) {
+      nav, #hero .hero-content, #about, #services, #benefits, #gallery, #testimonials, #cta, footer { padding-left: 2.5rem; padding-right: 2.5rem; }
+      #about { grid-template-columns: 1fr; gap: 4rem; }
+      .ben-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: 1.5rem; }
+      .hero-content { padding: 0 1.5rem; }
+      #services { padding: 0 1.5rem 5rem; }
+      #about, #benefits, #gallery, #testimonials, #cta, footer { padding: 4rem 1.5rem; }
+      .ben-grid, .testi-grid { grid-template-columns: 1fr; }
+      .gal-grid { grid-template-columns: repeat(2, 1fr); }
+      .gi:nth-child(1) { grid-row: span 1; height: 220px; }
+      .gi:not(:first-child) { height: 220px; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      footer { flex-direction: column; text-align: center; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <div class="logo">OBSIDIAN<sup>®</sup></div>
+    <ul class="nav-links">
+      <li><a href="#about">Manifest</a></li>
+      <li><a href="#services">Servicii</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="#testimonials">Recenzii</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Rezervare</a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-text">CUT</div>
+    <div class="hero-line-left"></div>
+    <div class="hero-line-right"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Dark Luxury Barbershop — Est. 2016</div>
+      <h1>DARK<br/><span class="red">ART</span><br/>BARBER</h1>
+      <p class="hero-sub">Nu tăiem păr. Sculptăm identitate. Fiecare client pleacă cu ceva mai mult decât o tunsoare.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-red">Rezervă acum</a>
+        <a href="#services" class="btn-line">Vezi serviciile →</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+    <div class="hero-year">2016</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">Luxury Cut <span>✦</span></div>
+      <div class="marquee-item">Black Beard <span>✦</span></div>
+      <div class="marquee-item">Dark Style <span>✦</span></div>
+      <div class="marquee-item">Premium Shave <span>✦</span></div>
+      <div class="marquee-item">Obsidian Experience <span>✦</span></div>
+      <div class="marquee-item">Luxury Cut <span>✦</span></div>
+      <div class="marquee-item">Black Beard <span>✦</span></div>
+      <div class="marquee-item">Dark Style <span>✦</span></div>
+      <div class="marquee-item">Premium Shave <span>✦</span></div>
+      <div class="marquee-item">Obsidian Experience <span>✦</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-img"></div>
+      <div class="about-corner"></div>
+      <div class="about-corner-br"></div>
+      <div class="about-num">08</div>
+    </div>
+    <div class="reveal">
+      <div class="sec-tag">// Manifesto</div>
+      <h2 class="sec-title">Arta de<br/>a fi<br/><span style="color:var(--red)">diferit</span></h2>
+      <p class="about-p">Obsidian nu e pentru toată lumea. E pentru bărbatul care știe că detaliile contează, că un haircut nu e o corvoadă — e o declarație.</p>
+      <ul class="about-list">
+        <li>Master barberi cu certificare internațională</li>
+        <li>Produse exclusiviste: Uppercut, Murdock London, Blind Barber</li>
+        <li>Ambient dark-luxury, muzică selecționată</li>
+        <li>Whiskey & espresso incluse în experiență</li>
+        <li>Programare strict — fără cozi, fără așteptare</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-head reveal">
+      <div>
+        <div class="sec-tag">// Servicii</div>
+        <h2 class="sec-title" style="font-size:clamp(2rem,4vw,3rem);">Meniu</h2>
+      </div>
+      <a href="#cta" class="btn-red">Book now</a>
+    </div>
+    <div class="reveal">
+      <div class="service-row">
+        <div class="sr-num">01</div>
+        <div class="sr-info"><div class="sr-name">SIGNATURE CUT</div><div class="sr-desc">Tunsoare de autor cu consultanță de stil și finisaj cu produse premium</div></div>
+        <div class="sr-right"><div class="sr-price">120 RON</div><div class="sr-dur">60 min</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sr-num">02</div>
+        <div class="sr-info"><div class="sr-name">STRAIGHT RAZOR SHAVE</div><div class="sr-desc">Bărbierit clasic cu lamă dreaptă, hot towel și balsam de lux</div></div>
+        <div class="sr-right"><div class="sr-price">80 RON</div><div class="sr-dur">45 min</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sr-num">03</div>
+        <div class="sr-info"><div class="sr-name">THE OBSIDIAN</div><div class="sr-desc">Experiența completă: cut + shave + beard + hair treatment + băutură</div></div>
+        <div class="sr-right"><div class="sr-price">220 RON</div><div class="sr-dur">120 min</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sr-num">04</div>
+        <div class="sr-info"><div class="sr-name">BEARD ARCHITECTURE</div><div class="sr-desc">Conturare și sculpturare barbă cu tehnici avansate de definire</div></div>
+        <div class="sr-right"><div class="sr-price">70 RON</div><div class="sr-dur">40 min</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sr-num">05</div>
+        <div class="sr-info"><div class="sr-name">BLACK RITUALS</div><div class="sr-desc">Tratament scalp + masaj + aromoterapie. Regenerare completă</div></div>
+        <div class="sr-right"><div class="sr-price">150 RON</div><div class="sr-dur">75 min</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section id="benefits">
+    <div class="ben-header reveal">
+      <div class="sec-tag">// De ce Obsidian</div>
+      <h2 class="sec-title" style="font-size:clamp(2rem,4vw,3rem);">Diferența</h2>
+    </div>
+    <div class="ben-grid reveal">
+      <div class="ben-card"><div class="ben-icon">⚔</div><div class="ben-title">Master Barbers</div><p class="ben-text">Toți barberii noștri au minim 7 ani experiență și certificare internațională.</p></div>
+      <div class="ben-card"><div class="ben-icon">◈</div><div class="ben-title">Produse de Elită</div><p class="ben-text">Exclusiv produse premium din UK și SUA. Zero compromis la calitate.</p></div>
+      <div class="ben-card"><div class="ben-icon">◉</div><div class="ben-title">Confidențialitate</div><p class="ben-text">Kabinet privat disponibil pentru ședințe exclusive și clienți VIP.</p></div>
+      <div class="ben-card"><div class="ben-icon">✦</div><div class="ben-title">Experiență Totală</div><p class="ben-text">Whiskey, muzică selecționată, ambient unic. Nu e o frizerie, e un ritual.</p></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gal-header reveal">
+      <div><div class="sec-tag">// Galerie</div><h2 class="sec-title" style="font-size:clamp(2rem,4vw,3rem);">Portfolio</h2></div>
+      <div style="font-size:0.72rem;letter-spacing:0.2em;color:rgba(240,240,240,0.3);">@OBSIDIANBARBER</div>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gi">✂</div>
+      <div class="gi">✂</div>
+      <div class="gi">✂</div>
+      <div class="gi">✂</div>
+      <div class="gi">✂</div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="reveal" style="text-align:center;margin-bottom:0;">
+      <div class="sec-tag" style="text-align:center;">// Clienți</div>
+      <h2 class="sec-title" style="font-size:clamp(2rem,4vw,3rem);text-align:center;">Ce spun ei</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Singurul barbershop din București care chiar înțelege ce înseamnă luxury. Am plecat simțindu-mă ca un alt om."</p><div class="tc-name">VLAD M.</div><div class="tc-role">CEO / Client VIP</div></div>
+      <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"The Obsidian package a schimbat complet cum mă raportez la îngrijire personală. E o experiență, nu o tunsoare."</p><div class="tc-name">ANDREI C.</div><div class="tc-role">Arhitect / Client regulat</div></div>
+      <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Beard Architecture mi-a transformat complet aspectul. Barbierul a știut exact ce să facă fără să ii explic mult."</p><div class="tc-name">BOGDAN R.</div><div class="tc-role">Designer / Client din 2019</div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-bg"></div>
+    <div style="position:relative;z-index:2;">
+      <div class="reveal">
+        <div class="sec-tag" style="text-align:center;">// Rezervare</div>
+        <h2 class="sec-title">BOOK<br/>YOUR<br/><span class="red">RITUAL</span></h2>
+        <p class="cta-sub">Locuri limitate. Fiecare slot e rezervat exclusiv pentru tine. Fără cozi, fără compromis.</p>
+        <div class="cta-btns">
+          <a href="tel:0700000000" class="btn-red">Sună acum</a>
+          <a href="#" class="btn-line">WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">OBSIDIAN<span>®</span></div>
+    <div class="footer-links">
+      <a href="#about">Manifest</a><a href="#services">Servicii</a><a href="#gallery">Galerie</a><a href="#cta">Contact</a>
+    </div>
+    <div class="footer-copy">© 2024 OBSIDIAN BARBERSHOP</div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+      setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 80);
+    });
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.style.transform = 'translate(-50%,-50%) scale(2)');
+      el.addEventListener('mouseleave', () => ring.style.transform = 'translate(-50%,-50%) scale(1)');
+    });
+    // Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    new IntersectionObserver(entries => entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i*100); }), {threshold:0.08}).observe ? reveals.forEach(el => new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:0.08}).observe(el)) : null;
+    // Hamburger
+    document.querySelector('.hamburger').addEventListener('click', () => {
+      const nl = document.querySelector('.nav-links');
+      const open = nl.dataset.open === '1';
+      nl.dataset.open = open ? '0' : '1';
+      Object.assign(nl.style, open ? {display:'none'} : {display:'flex',flexDirection:'column',position:'fixed',top:'70px',left:'0',right:'0',background:'rgba(5,5,5,0.98)',padding:'2rem',gap:'1.5rem',zIndex:'99'});
+    });
+  </script>
+</body>
+</html>
